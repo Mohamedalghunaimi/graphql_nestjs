@@ -5,6 +5,7 @@ import { UserService } from './user.service';
 import { User } from './entities/user.entity';
 import { CreateUserInput } from './dto/create-user.input';
 import { UpdateUserInput } from './dto/update-user.input';
+import { MessageResponse } from './entities/message.entity';
 
 @Resolver(() => User)
 export class UserResolver {
@@ -35,8 +36,9 @@ export class UserResolver {
   }
     
 
-  @Mutation(() => String)
-  removeUser(@Args('id', { type: () => String }) id: string) {
+  @Mutation(() => MessageResponse)  
+  removeUser(
+    @Args('id', { type: () => String }) id: string,) {
     return this.userService.remove(id);
   }
   

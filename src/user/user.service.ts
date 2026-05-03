@@ -103,7 +103,7 @@ export class UserService {
     await this.prisma.user.delete({
       where: { id },
     });
-    return 'User deleted successfully';
+    return { message: 'User deleted successfully' };
   }
 
 }
